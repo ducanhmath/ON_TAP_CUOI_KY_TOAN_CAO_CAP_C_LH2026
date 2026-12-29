@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="16 video ôn tập cuối kỳ Toán cao cấp C: ma trận, khử Gauss, đạo hàm và ứng dụng sản xuất. Math Python LaTeX.">
+<title>Ôn tập cuối kỳ Toán cao cấp C | Math Python LaTeX</title>
+<script>try{const t=localStorage.getItem('mpl-tcc-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--surface:#fff;--soft:#eef4f6;--text:#192b3d;--muted:#526577;--border:#dce5ec;--accent:#07695e;--accent-strong:#04574e;--accent-soft:#e1f2ee;--hero:#123b43;--hero2:#0c605c;--highlight:#b5f0d8;--shadow:0 8px 26px #1630440b;--focus:#0c8275;--radius:18px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101821;--surface:#182631;--soft:#1c3039;--text:#e6edf3;--muted:#a7bdca;--border:#304450;--accent:#80e4c9;--accent-strong:#a6f4df;--accent-soft:#183d39;--hero:#0c343a;--hero2:#15594f;--highlight:#acf4d5;--shadow:0 8px 28px #0003;--focus:#85e7d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:var(--accent);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}h1,h2,h3,p{margin:0}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.wrap{max-width:1320px;margin:auto;padding:0 32px}.skip{position:absolute;left:10px;top:-100px;background:var(--surface);padding:12px;z-index:9}.skip:focus{top:10px}.top{background:var(--surface);border-bottom:1px solid var(--border)}.top-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;min-width:0;color:var(--text)}.brand-logo{font-size:24px;font-weight:750;line-height:1;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--surface);flex:none}.brand-name{display:block;font-size:17px;font-weight:750;line-height:1.3}.brand-sub{display:block;font-size:12px;color:var(--muted);line-height:1.3}.theme{display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 14px;white-space:nowrap}.theme:hover,.btn:hover{background:var(--soft)}.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(110deg,var(--hero),var(--hero2));color:#fff;border-radius:24px;padding:34px 40px;margin:30px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:24px}.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(90deg,transparent,black)}.hero-kicker{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--highlight);margin-bottom:7px}.hero h1{font-size:clamp(29px,4vw,46px);line-height:1.16;letter-spacing:-.035em;max-width:730px}.hero p{color:#d4ece8;margin-top:11px;font-size:15px;max-width:650px}.hero-stats{display:flex;gap:20px;flex:none}.metric{min-width:78px;border-left:1px solid #ffffff4a;padding-left:16px}.metric strong{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:#d4ece8}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h2{font-size:23px;letter-spacing:-.025em}.section-head p,.count{color:var(--muted);font-size:13px}.player-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:0;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:36px}.player-frame{position:relative;width:100%;aspect-ratio:16/9;background:#0c1822;align-self:start;overflow:hidden;display:grid;place-items:center}.player-frame iframe{border:0;width:100%;height:100%;position:absolute;inset:0}.poster{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;height:100%;background:linear-gradient(130deg,#0d3b45,#07695e 110%);color:#d8fff3;isolation:isolate}.poster .paper{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;font-size:clamp(22px,3vw,40px);font-weight:650;letter-spacing:.04em}.poster .paper small{font-size:11px;letter-spacing:.15em;text-transform:uppercase;display:block;margin-top:8px;color:#b9e7dc}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block}.poster img.failed{display:none}.play-cover{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(0deg,#0004,#0001);display:grid;place-items:center;z-index:2;color:#fff}.play-circle{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#11483e;box-shadow:0 8px 28px #0005;transition:transform .18s ease}.play-circle svg{width:31px;height:31px;fill:currentColor;stroke:none;margin-left:4px}.play-cover:hover .play-circle,.video-card:hover .mini-play{transform:scale(1.08)}.player-label{position:absolute;bottom:16px;left:16px;right:16px;z-index:3;pointer-events:none;display:flex;justify-content:center}.player-label span{background:#10252cdb;border:1px solid #ffffff40;color:white;padding:6px 13px;font-weight:600;border-radius:999px;font-size:13px}.player-info{padding:25px 26px;display:flex;flex-direction:column;gap:11px;min-width:0}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.player-info h2{font-size:clamp(20px,2.1vw,29px);line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}.summary{color:var(--muted);font-size:14px;line-height:1.6}.metadata{font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--accent-soft);color:var(--accent);padding:4px 11px;font-weight:650;font-size:12px}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:7px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:650;min-height:40px}.btn.primary{background:var(--accent);color:var(--surface);border-color:var(--accent)}.btn.primary:hover{background:var(--accent-strong)}.watch-link{width:fit-content;color:var(--accent);font-weight:650;font-size:13px;display:flex;gap:7px;align-items:center}.watch-link:hover{text-decoration:underline}.watch-link svg{width:15px;height:15px}.detail{grid-column:1/-1;border-top:1px solid var(--border);padding:15px 25px}.detail summary{cursor:pointer;color:var(--accent);font-weight:650;font-size:14px}.detail-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);font-size:14px;max-width:950px;padding:14px 0 4px}.catalogue{padding-bottom:30px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:23px}.tabs{display:flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--surface);padding:4px;border-radius:12px;flex:none}.tab{padding:8px 13px;border:0;background:none;color:var(--muted);font-weight:650;font-size:13px;border-radius:8px;white-space:nowrap}.tab[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}.tab:hover{color:var(--text)}.search{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:0 12px;flex:1;min-width:210px;min-height:46px;color:var(--muted)}.search input{min-width:0;flex:1;color:var(--text);border:0;background:transparent;outline:none;padding:11px 0}.search:focus-within{outline:2px solid var(--focus);outline-offset:1px}.search input:focus-visible{outline:none}.topic-select{min-height:46px;padding:9px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text);font-size:13px;max-width:100%}.group+.group{margin-top:28px}.group-heading{display:flex;align-items:center;gap:9px;margin-bottom:13px}.group-heading h3{font-size:17px}.group-heading .count{font-size:12px}.group-heading:after{content:"";height:1px;background:var(--border);flex:1}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.video-card{display:flex;flex-direction:column;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:0;overflow:hidden;position:relative;box-shadow:var(--shadow);transition:transform .16s,border-color .16s;min-width:0}.video-card:hover{transform:translateY(-3px);border-color:var(--accent)}.video-card[aria-current=true]{border:2px solid var(--accent)}.video-card .poster{aspect-ratio:16/9;height:auto;flex:none}.video-card .poster .paper{font-size:25px}.mini-play{position:absolute;z-index:2;right:10px;bottom:10px;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:#101f2ddf;color:#fff;box-shadow:0 3px 10px #0005;transition:transform .16s}.mini-play svg{width:17px;height:17px;fill:currentColor;stroke:none;margin-left:2px}.active-mark{display:none;position:absolute;z-index:2;top:8px;left:8px;border-radius:6px;background:#08675c;color:white;font-size:11px;font-weight:700;padding:3px 7px}.video-card[aria-current=true] .active-mark{display:block}.card-info{display:flex;flex-direction:column;gap:6px;padding:13px 14px 15px;flex:1;width:100%}.card-info .sub{font-size:11px;color:var(--accent);font-weight:750;letter-spacing:.03em}.card-info h3{font-size:15px;line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere}.empty{padding:36px 16px;border:1px dashed var(--border);border-radius:14px;color:var(--muted);text-align:center}.empty strong{display:block;color:var(--text);font-size:17px}.empty .btn{margin-top:12px}.footer{border-top:1px solid var(--border);background:var(--surface);color:var(--muted);padding:24px 0;font-size:13px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.footer strong{color:var(--text)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap;border:0}
+@media(max-width:1000px){.wrap{padding:0 24px}.hero{padding:27px 28px}.hero-stats{gap:12px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.player-info{padding:19px}.player-grid{grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr)}}
+@media(max-width:740px){.wrap{padding:0 16px}.top-inner{height:64px}.brand-logo{width:38px;height:38px;font-size:22px}.brand-name{font-size:15px}.brand-sub{font-size:11px}.theme{font-size:12px;padding:8px 10px}.hero{display:block;margin:18px 0 24px;padding:25px 22px;border-radius:18px}.hero p{font-size:14px}.hero-stats{margin-top:22px;gap:23px}.metric strong{font-size:24px}.metric span{font-size:11px}.player-grid{grid-template-columns:minmax(0,1fr);margin-bottom:27px}.player-info{padding:17px 18px 19px}.player-info h2{font-size:23px}.detail{padding:13px 18px}.play-circle{width:64px;height:64px}.play-circle svg{width:25px;height:25px}.section-head h2{font-size:20px}.section-head{align-items:start}.toolbar{gap:9px}.tabs{width:100%}.tab{flex:1;padding:8px 6px}.search{min-width:0;flex:1 1 100%}.topic-select{flex:1}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-info{padding:10px 11px 12px}.card-info h3{font-size:14px}.group-heading{margin-top:4px}.mini-play{width:30px;height:30px;bottom:7px;right:7px}.video-card .poster .paper{font-size:20px}.poster .paper small{font-size:9px}.section-head p{font-size:12px;text-align:right}.footer{padding:19px 0}}
+@media(max-width:370px){.wrap{padding:0 12px}.brand-sub{display:none}.theme .theme-label{display:none}.theme{padding:10px}.cards{grid-template-columns:1fr}.hero h1{font-size:29px}.hero-stats{gap:15px}.metric{min-width:68px;padding-left:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogue">Đến danh sách video</a>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="#top" aria-label="Math Python LaTeX – về đầu trang"><span class="brand-logo" aria-hidden="true">∑</span><span><span class="brand-name">Math Python LaTeX</span><span class="brand-sub">Nguyễn Đức Ánh – Nguyễn Việt Long</span></span></a><button class="theme" id="theme" type="button"><span id="themeIcon" aria-hidden="true"></span><span class="theme-label" id="themeLabel">Nền tối</span></button></div></header>
+<main class="wrap" id="top">
+<section class="hero" aria-labelledby="pageTitle"><div><div class="hero-kicker">Toán cao cấp C</div><h1 id="pageTitle">Ôn tập cuối kỳ</h1><p>Học từng dạng toán, xem lời giải trực quan cùng Chibi Teacher.</p></div><div class="hero-stats" aria-label="Nội dung ôn tập"><div class="metric"><strong id="totalStat">16</strong><span>video bài giảng</span></div><div class="metric"><strong id="setStat">2</strong><span>bộ ôn tập</span></div><div class="metric"><strong id="topicStat">4</strong><span>chủ đề</span></div></div></section>
+<section id="viewer" aria-labelledby="viewerHeading"><div class="section-head"><h2 id="viewerHeading">Xem bài giảng</h2><p id="position">Bài 1 / 16</p></div><div class="player-grid"><div class="player-frame" id="player"></div><div class="player-info"><div class="eyebrow" id="lessonMeta"></div><h2 id="currentTitle"></h2><div class="metadata"><span class="pill" id="currentTopic"></span><span>Math Python LaTeX</span></div><p class="summary" id="summary"></p><div class="controls"><button id="prev" class="btn" type="button"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Bài trước</button><button id="next" class="btn primary" type="button">Bài tiếp theo<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div><a class="watch-link" id="external" target="_blank" rel="noopener noreferrer">Mở trên YouTube<svg viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a><p class="sr-only" id="playerStatus" aria-live="polite"></p></div><details class="detail" id="detail"><summary>Mô tả đầy đủ và hashtag</summary><div class="detail-text" id="description"></div></details></div></section>
+<section class="catalogue" id="catalogue" aria-labelledby="catalogueTitle"><div class="section-head"><h2 id="catalogueTitle">Danh mục video</h2><p id="count" role="status" aria-live="polite"></p></div><div class="toolbar"><div class="tabs" id="tabs" role="group" aria-label="Lọc theo bộ ôn tập"></div><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><span class="sr-only">Tìm kiếm video</span><input id="search" type="search" placeholder="Tìm ma trận, Gauss, đạo hàm…" autocomplete="off"></label><label class="sr-only" for="topic">Chủ đề</label><select class="topic-select" id="topic" aria-label="Lọc theo chủ đề"></select></div><div id="groups"></div></section>
+<noscript><p>Hãy bật JavaScript để xem danh sách video và trình phát nhúng.</p></noscript>
+</main><footer class="footer"><div class="wrap footer-inner"><div><strong>Math Python LaTeX</strong><br>Nguyễn Đức Ánh – Nguyễn Việt Long</div><a href="#top">Về đầu trang ↑</a></div></footer>
+<script id="video-data" type="application/json">[
+  {
+    "n": 1,
+    "part": 1,
+    "lesson": 1,
+    "topic": "Ma trận",
+    "id": "nrtcp19nX3w",
+    "url": "https://youtu.be/nrtcp19nX3w",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 01: Ứng dụng ma trận trong kinh doanh cây cảnh",
+    "short": "Ứng dụng ma trận trong kinh doanh cây cảnh",
+    "description": "Cùng Chibi Teacher tìm hiểu cách ứng dụng các phép toán trên ma trận vào bài toán kinh doanh của một cửa hàng cây cảnh có hai chi nhánh.\n\nNội dung bài học:\n- Biểu diễn số lượng hàng hóa và đơn giá bằng ma trận.\n- Tính tổng số lượng sản phẩm bán được trong hai tháng.\n- Sử dụng phép nhân ma trận để tính doanh thu từng chi nhánh.\n- Tính số lượng hàng tồn kho cuối kỳ.\n\nBài toán được giải chi tiết từng bước bằng hoạt hình toán học Manim, giúp sinh viên hiểu rõ ý nghĩa thực tế của phép cộng, phép trừ và phép nhân ma trận.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #MaTran #Matrix #ToanUngDung #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 2,
+    "part": 1,
+    "lesson": 2,
+    "topic": "Ma trận",
+    "id": "i5G-JKrSAU0",
+    "url": "https://youtu.be/i5G-JKrSAU0",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 02: Tính doanh thu và tồn kho bằng ma trận",
+    "short": "Tính doanh thu và tồn kho bằng ma trận",
+    "description": "Ma trận có thể được sử dụng như thế nào để quản lý hàng hóa, tính doanh thu và kiểm soát hàng tồn kho?\n\nTrong video này, chúng ta cùng giải quyết bài toán thực tế của một cửa hàng kinh doanh đồ thể thao có hai chi nhánh.\n\nNội dung bài học:\n- Tính tổng lượng hàng bán bằng phép cộng ma trận.\n- Tính doanh thu bằng phép nhân ma trận.\n- Xác định hàng tồn kho bằng phép trừ ma trận.\n- Hiểu ý nghĩa của từng phần tử trong ma trận kết quả.\n\nVideo giúp sinh viên rèn luyện kỹ năng tính toán ma trận và vận dụng kiến thức vào hoạt động kinh doanh.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #MaTran #MatrixMultiplication #ToanUngDung #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 3,
+    "part": 1,
+    "lesson": 3,
+    "topic": "Hệ phương trình",
+    "id": "nuM6P5saNYs",
+    "url": "https://youtu.be/nuM6P5saNYs",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 03: Khử Gauss giải hệ phương trình vô số nghiệm",
+    "short": "Khử Gauss giải hệ phương trình vô số nghiệm",
+    "description": "Làm thế nào để nhận biết một hệ phương trình tuyến tính có vô số nghiệm?\n\nCùng Chibi Teacher ôn tập phương pháp khử Gauss thông qua bài toán giải hệ phương trình tuyến tính gồm ba phương trình và ba ẩn.\n\nNội dung bài học:\n- Lập ma trận mở rộng của hệ phương trình.\n- Thực hiện các phép biến đổi sơ cấp trên hàng.\n- Đưa ma trận về dạng bậc thang.\n- Xác định số nghiệm dựa vào hạng của ma trận.\n- Lựa chọn ẩn tự do và biểu diễn nghiệm tổng quát theo tham số.\n\nCác bước biến đổi ma trận được minh họa trực quan bằng Manim, giúp sinh viên dễ dàng theo dõi và thực hành.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #KhuGauss #GaussianElimination #HePhuongTrinh #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 4,
+    "part": 1,
+    "lesson": 4,
+    "topic": "Hệ phương trình",
+    "id": "W96V16JC0hQ",
+    "url": "https://youtu.be/W96V16JC0hQ",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 04: Khử Gauss giải hệ phương trình có nghiệm duy nhất",
+    "short": "Khử Gauss giải hệ phương trình có nghiệm duy nhất",
+    "description": "Tiếp tục ôn tập phương pháp khử Gauss với bài toán giải hệ phương trình tuyến tính có nghiệm duy nhất.\n\nNội dung bài học:\n- Chuyển hệ phương trình thành ma trận mở rộng.\n- Thực hiện từng phép biến đổi sơ cấp trên hàng.\n- Đưa ma trận về dạng bậc thang.\n- Xác định hạng của ma trận và số nghiệm của hệ.\n- Tìm nghiệm bằng phương pháp thế ngược.\n\nVideo được thiết kế với các hiệu ứng biến đổi ma trận trực quan, kết hợp lời giảng tiếng Việt và nhân vật Chibi Teacher.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #KhuGauss #LinearAlgebra #HePhuongTrinh #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 5,
+    "part": 1,
+    "lesson": 5,
+    "topic": "Đạo hàm",
+    "id": "C7-X_jPWuNw",
+    "url": "https://youtu.be/C7-X_jPWuNw",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 05: Tìm giá bán hộp cơm để lợi nhuận lớn nhất",
+    "short": "Tìm giá bán hộp cơm để lợi nhuận lớn nhất",
+    "description": "Giảm giá có thể giúp bán được nhiều sản phẩm hơn, nhưng liệu lợi nhuận có luôn tăng?\n\nTrong bài học này, chúng ta cùng vận dụng đạo hàm để xác định giá bán tối ưu cho một cửa hàng kinh doanh hộp cơm giữ nhiệt.\n\nNội dung bài học:\n- Xác định biến số và điều kiện của giá bán.\n- Thiết lập hàm số biểu diễn lượng sản phẩm bán được.\n- Xây dựng hàm lợi nhuận.\n- Sử dụng đạo hàm cấp một để tìm điểm dừng.\n- Sử dụng đạo hàm cấp hai để xác định lợi nhuận lớn nhất.\n\nQua bài toán, sinh viên có thể hiểu rõ hơn vai trò của đạo hàm trong kinh doanh và tối ưu hóa lợi nhuận.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #DaoHam #ToanKinhTe #ToiUuHoa #Optimization #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 6,
+    "part": 1,
+    "lesson": 6,
+    "topic": "Đạo hàm",
+    "id": "_TL79B_RtIY",
+    "url": "https://youtu.be/_TL79B_RtIY",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 06: Ứng dụng đạo hàm tối ưu giá bán đèn bàn",
+    "short": "Ứng dụng đạo hàm tối ưu giá bán đèn bàn",
+    "description": "Một cửa hàng nên bán đèn bàn với mức giá bao nhiêu để đạt được lợi nhuận lớn nhất?\n\nCùng Chibi Teacher sử dụng kiến thức đạo hàm để giải quyết bài toán tối ưu giá bán trong thực tế.\n\nNội dung bài học:\n- Phân tích mối quan hệ giữa giá bán và lượng tiêu thụ.\n- Thiết lập hàm lượng bán theo giá bán.\n- Xây dựng hàm lợi nhuận.\n- Tìm giá bán tối ưu bằng đạo hàm.\n- Tính số lượng sản phẩm tiêu thụ và lợi nhuận lớn nhất.\n\nBài toán giúp sinh viên củng cố kỹ năng tìm cực trị của hàm số và hiểu được ý nghĩa kinh tế của kết quả tính toán.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #DaoHam #CucTri #ToanKinhTe #ToiUuHoa #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 7,
+    "part": 1,
+    "lesson": 7,
+    "topic": "Ứng dụng sản xuất",
+    "id": "-0Pz_4FD1Dc",
+    "url": "https://youtu.be/-0Pz_4FD1Dc",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 07: Ứng dụng hệ phương trình trong sản xuất may mặc",
+    "short": "Ứng dụng hệ phương trình trong sản xuất may mặc",
+    "description": "Một xưởng may cần sản xuất bao nhiêu lô áo thun, áo sơ mi và quần mỗi ngày để sử dụng hết quỹ giờ công của các công đoạn?\n\nĐây là một bài toán thực tế có thể được giải quyết bằng hệ phương trình tuyến tính.\n\nNội dung bài học:\n- Phân tích dữ liệu và lựa chọn các ẩn số.\n- Chuyển bài toán thực tế thành hệ phương trình tuyến tính.\n- Lập ma trận mở rộng.\n- Giải hệ bằng phương pháp khử Gauss.\n- Kiểm tra nghiệm và diễn giải kết quả trong thực tế sản xuất.\n\nVideo giúp sinh viên rèn luyện khả năng mô hình hóa toán học và ứng dụng đại số tuyến tính vào lập kế hoạch sản xuất.\n\nBài ôn tập cuối kỳ số 1 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #KhuGauss #HePhuongTrinh #ToanUngDung #MoHinhToanHoc #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 8,
+    "part": 1,
+    "lesson": 8,
+    "topic": "Ứng dụng sản xuất",
+    "id": "oNkZS7xrp6w",
+    "url": "https://youtu.be/oNkZS7xrp6w",
+    "title": "Toán cao cấp C | Ôn tập 01 – Bài 08: Lập kế hoạch sản xuất xưởng gốm bằng phương pháp Gauss",
+    "short": "Lập kế hoạch sản xuất xưởng gốm bằng phương pháp Gauss",
+    "description": "Toán học có thể giúp một xưởng gốm lập kế hoạch sản xuất như thế nào?\n\nTrong video này, chúng ta sẽ xác định số lô cốc, bát và đĩa cần sản xuất mỗi ngày để sử dụng hết quỹ giờ công dành cho ba công đoạn: tạo hình, trang trí và nung.\n\nNội dung bài học:\n- Mô hình hóa bài toán sản xuất bằng hệ phương trình tuyến tính.\n- Biểu diễn hệ phương trình dưới dạng ma trận mở rộng.\n- Thực hiện các phép biến đổi sơ cấp theo phương pháp Gauss.\n- Tìm nghiệm bằng phương pháp thế ngược.\n- Kiểm tra và giải thích ý nghĩa của nghiệm.\n\nĐây là bài tập cuối cùng trong bộ 8 bài ôn tập số 1, giúp sinh viên kết nối kiến thức đại số tuyến tính với các tình huống thực tế.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #KhuGauss #LinearAlgebra #ToanUngDung #MoHinhToanHoc #MathPythonLaTeX #Manim"
+  },
+  {
+    "n": 9,
+    "part": 2,
+    "lesson": 1,
+    "topic": "Ma trận",
+    "id": "oQPNx6q-nmk",
+    "url": "https://youtu.be/oQPNx6q-nmk",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 01: Ứng dụng ma trận trong kinh doanh dụng cụ làm bánh",
+    "short": "Ứng dụng ma trận trong kinh doanh dụng cụ làm bánh",
+    "description": "Cùng Chibi Teacher tìm hiểu cách ứng dụng các phép toán trên ma trận vào hoạt động kinh doanh của một cửa hàng dụng cụ làm bánh có hai chi nhánh.\n\nNội dung bài học:\n- Biểu diễn số lượng hàng hóa và đơn giá bằng ma trận.\n- Tính tổng lượng sản phẩm bán được trong hai tháng.\n- Sử dụng phép nhân ma trận để tính doanh thu từng chi nhánh.\n- Xác định số lượng hàng tồn kho cuối kỳ.\n\nBài toán được hướng dẫn giải chi tiết bằng hoạt hình toán học Manim, giúp sinh viên củng cố kiến thức và hiểu rõ ý nghĩa thực tế của các phép toán trên ma trận.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #MaTran #Matrix #ToanUngDung #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 10,
+    "part": 2,
+    "lesson": 2,
+    "topic": "Ma trận",
+    "id": "UnqoChlBlo8",
+    "url": "https://youtu.be/UnqoChlBlo8",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 02: Tính doanh thu cửa hàng phụ kiện xe đạp bằng ma trận",
+    "short": "Tính doanh thu cửa hàng phụ kiện xe đạp bằng ma trận",
+    "description": "Làm thế nào để sử dụng ma trận trong quản lý hàng hóa, tính toán doanh thu và kiểm soát hàng tồn kho?\n\nTrong video này, chúng ta cùng giải quyết bài toán thực tế của một cửa hàng kinh doanh phụ kiện xe đạp có hai chi nhánh.\n\nNội dung bài học:\n- Tính tổng lượng hàng bán bằng phép cộng ma trận.\n- Tính doanh thu bằng phép nhân ma trận với vectơ đơn giá.\n- Tính hàng tồn kho bằng phép trừ ma trận.\n- Phân tích ý nghĩa của các phần tử trong ma trận kết quả.\n\nThông qua hoạt hình toán học trực quan, sinh viên có thể rèn luyện kỹ năng tính toán và vận dụng kiến thức ma trận vào thực tế kinh doanh.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #MaTran #MatrixMultiplication #ToanUngDung #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 11,
+    "part": 2,
+    "lesson": 3,
+    "topic": "Hệ phương trình",
+    "id": "5G1BXxqxfgM",
+    "url": "https://youtu.be/5G1BXxqxfgM",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 03: Phương pháp khử Gauss và hệ vô số nghiệm",
+    "short": "Phương pháp khử Gauss và hệ vô số nghiệm",
+    "description": "Khi nào một hệ phương trình tuyến tính có vô số nghiệm và làm thế nào để biểu diễn nghiệm tổng quát của hệ?\n\nCùng Chibi Teacher tiếp tục ôn luyện phương pháp khử Gauss thông qua một hệ phương trình tuyến tính gồm ba phương trình và ba ẩn.\n\nNội dung bài học:\n- Lập ma trận mở rộng của hệ phương trình.\n- Thực hiện các phép biến đổi sơ cấp trên hàng.\n- Đưa ma trận về dạng bậc thang.\n- Xác định hạng của ma trận và số nghiệm của hệ.\n- Chọn ẩn tự do và biểu diễn nghiệm tổng quát theo tham số.\n\nCác bước biến đổi ma trận được minh họa trực quan bằng Manim, giúp sinh viên hiểu bản chất của phương pháp thay vì chỉ ghi nhớ kết quả.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #KhuGauss #GaussianElimination #LinearAlgebra #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 12,
+    "part": 2,
+    "lesson": 4,
+    "topic": "Hệ phương trình",
+    "id": "J5laF6yqj3g",
+    "url": "https://youtu.be/J5laF6yqj3g",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 04: Giải hệ phương trình bằng khử Gauss và thế ngược",
+    "short": "Giải hệ phương trình bằng khử Gauss và thế ngược",
+    "description": "Tiếp tục rèn luyện kỹ năng giải hệ phương trình tuyến tính bằng phương pháp khử Gauss với trường hợp hệ có nghiệm duy nhất.\n\nNội dung bài học:\n- Biểu diễn hệ phương trình dưới dạng ma trận mở rộng.\n- Thực hiện từng phép biến đổi sơ cấp trên hàng.\n- Đưa ma trận về dạng bậc thang.\n- Xác định số nghiệm của hệ dựa vào hạng của ma trận.\n- Tìm nghiệm bằng phương pháp thế ngược.\n\nBài giảng kết hợp nhân vật Chibi Teacher, lời giảng tiếng Việt và các hoạt cảnh biến đổi ma trận, giúp sinh viên dễ dàng theo dõi từng bước tính toán.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #KhuGauss #HePhuongTrinh #LinearAlgebra #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 13,
+    "part": 2,
+    "lesson": 5,
+    "topic": "Đạo hàm",
+    "id": "-AV0FQfe7js",
+    "url": "https://youtu.be/-AV0FQfe7js",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 05: Tìm giá bán ba lô du lịch để lợi nhuận lớn nhất",
+    "short": "Tìm giá bán ba lô du lịch để lợi nhuận lớn nhất",
+    "description": "Giảm giá để bán được nhiều sản phẩm hơn có phải luôn là lựa chọn mang lại lợi nhuận cao nhất?\n\nTrong video này, chúng ta cùng ứng dụng đạo hàm để xác định giá bán tối ưu cho một cửa hàng kinh doanh ba lô du lịch.\n\nNội dung bài học:\n- Lựa chọn biến số và xác định điều kiện của giá bán.\n- Thiết lập hàm số biểu diễn lượng sản phẩm tiêu thụ.\n- Xây dựng hàm lợi nhuận theo giá bán.\n- Sử dụng đạo hàm cấp một để tìm điểm dừng.\n- Sử dụng đạo hàm cấp hai để xác định lợi nhuận lớn nhất.\n\nBài toán giúp sinh viên hiểu rõ vai trò của đạo hàm trong các bài toán kinh tế và tối ưu hóa.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #DaoHam #ToanKinhTe #ToiUuHoa #Optimization #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 14,
+    "part": 2,
+    "lesson": 6,
+    "topic": "Đạo hàm",
+    "id": "gPHwpyaDnBA",
+    "url": "https://youtu.be/gPHwpyaDnBA",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 06: Ứng dụng đạo hàm tối ưu giá bán máy sấy tóc",
+    "short": "Ứng dụng đạo hàm tối ưu giá bán máy sấy tóc",
+    "description": "Một cửa hàng kinh doanh máy sấy tóc nên lựa chọn mức giá bán bao nhiêu để đạt được lợi nhuận lớn nhất?\n\nCùng Chibi Teacher vận dụng kiến thức đạo hàm và cực trị của hàm số để giải quyết bài toán này.\n\nNội dung bài học:\n- Phân tích mối quan hệ giữa giá bán và lượng tiêu thụ.\n- Xây dựng hàm lượng bán và hàm lợi nhuận.\n- Tìm giá bán tối ưu bằng đạo hàm.\n- Kiểm tra kết quả bằng đạo hàm cấp hai.\n- Xác định lượng sản phẩm tiêu thụ và lợi nhuận tối đa.\n\nThông qua bài toán thực tế, sinh viên có thể thấy được sự kết nối giữa kiến thức giải tích và các mô hình toán học trong kinh doanh.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #DaoHam #CucTri #ToanKinhTe #Optimization #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 15,
+    "part": 2,
+    "lesson": 7,
+    "topic": "Ứng dụng sản xuất",
+    "id": "O39GNOvxm3Q",
+    "url": "https://youtu.be/O39GNOvxm3Q",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 07: Lập kế hoạch sản xuất bằng hệ phương trình tuyến tính",
+    "short": "Lập kế hoạch sản xuất bằng hệ phương trình tuyến tính",
+    "description": "Một xưởng đóng gói quà cần sản xuất bao nhiêu lô hộp quà nhỏ, hộp quà vừa và hộp quà lớn để sử dụng hết quỹ giờ công của các công đoạn?\n\nĐây là một bài toán thực tế có thể được mô hình hóa và giải quyết bằng hệ phương trình tuyến tính.\n\nNội dung bài học:\n- Phân tích dữ liệu và xác định các ẩn số.\n- Thiết lập hệ phương trình từ bài toán thực tế.\n- Lập ma trận mở rộng.\n- Giải hệ bằng phương pháp khử Gauss.\n- Thế ngược, kiểm tra nghiệm và diễn giải kết quả.\n\nBài học giúp sinh viên phát triển kỹ năng mô hình hóa toán học và vận dụng đại số tuyến tính vào lập kế hoạch sản xuất.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #KhuGauss #HePhuongTrinh #MoHinhToanHoc #ToanUngDung #MathPythonLaTeX #Manim #ChibiTeacher"
+  },
+  {
+    "n": 16,
+    "part": 2,
+    "lesson": 8,
+    "topic": "Ứng dụng sản xuất",
+    "id": "nr--3EHi1Xc",
+    "url": "https://youtu.be/nr--3EHi1Xc",
+    "title": "Toán cao cấp C | Ôn tập 02 – Bài 08: Ứng dụng phương pháp Gauss trong sản xuất cơ khí",
+    "short": "Ứng dụng phương pháp Gauss trong sản xuất cơ khí",
+    "description": "Toán học có thể giúp một xưởng cơ khí lập kế hoạch sản xuất và sử dụng hiệu quả nguồn lực như thế nào?\n\nTrong video này, chúng ta sẽ xác định số lô giá đỡ, bản lề và vòng kẹp cần sản xuất mỗi ngày để sử dụng hết quỹ giờ công của ba công đoạn: cắt phôi, gia công và hoàn thiện.\n\nNội dung bài học:\n- Chuyển bài toán thực tế thành hệ phương trình tuyến tính.\n- Biểu diễn hệ phương trình dưới dạng ma trận mở rộng.\n- Thực hiện các phép biến đổi sơ cấp theo phương pháp Gauss.\n- Tìm nghiệm bằng phương pháp thế ngược.\n- Kiểm tra nghiệm và giải thích kết quả trong thực tế sản xuất.\n\nĐây là bài tập cuối cùng trong bộ 8 bài ôn tập số 2, giúp sinh viên củng cố kiến thức và kết nối toán học với các tình huống thực tế.\n\nBài ôn tập cuối kỳ số 2 – Toán cao cấp C.\n\nNguyễn Đức Ánh – Nguyễn Việt Long | Math Python LaTeX\n\n#ToanCaoCapC #OnTapCuoiKy #KhuGauss #LinearAlgebra #MoHinhToanHoc #ToanUngDung #MathPythonLaTeX #Manim #ChibiTeacher"
+  }
+]</script>
+<script>
+'use strict';
+// Thêm video mới bằng cách cập nhật danh sách JSON ở trên (part, lesson, topic, id, url, title, short, description).
+const videos=JSON.parse(document.getElementById('video-data').textContent);
+const el=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const symbol={'Ma trận':'A · B','Hệ phương trình':'Ax = b','Đạo hàm':"f′(x) = 0",'Ứng dụng sản xuất':'Ax = b'};
+const arrowPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>';
+const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>';
+const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.7A9 9 0 0 1 8.3 3.7a9 9 0 1 0 12 12z"/></svg>';
+const parts=[...new Set(videos.map(v=>v.part))], topics=[...new Set(videos.map(v=>v.topic))];
+let current=0, activePart=0, activeTopic='', query='';
+const norm=s=>s.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const storeTheme=t=>{try{localStorage.setItem('mpl-tcc-theme',t)}catch(e){}};
+function themeUI(){const dark=document.documentElement.dataset.theme==='dark';el('themeIcon').innerHTML=dark?sun:moon;el('themeLabel').textContent=dark?'Nền sáng':'Nền tối';el('theme').setAttribute('aria-label',dark?'Chuyển sang nền sáng':'Chuyển sang nền tối')}
+el('theme').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;storeTheme(t);themeUI()});themeUI();
+function poster(v, lazy=true){const p=document.createElement('div');p.className='poster';const f=document.createElement('div');f.className='paper';f.setAttribute('aria-hidden','true');f.textContent=symbol[v.topic]||'∑';const small=document.createElement('small');small.textContent='Math Python LaTeX';f.append(small);p.append(f);const img=document.createElement('img');img.alt='';img.decoding='async';img.loading=lazy?'lazy':'eager';img.referrerPolicy='strict-origin-when-cross-origin';img.addEventListener('error',()=>img.classList.add('failed'));img.src='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg';p.append(img);return p}
+function embed(v){const iframe=document.createElement('iframe');iframe.title=v.title;iframe.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';el('player').replaceChildren(iframe);el('playerStatus').textContent='Đã mở trình phát bài '+v.lesson+', ôn tập '+v.part+'.';}
+function selectVideo(index,{play=false,scroll=false}={}){if(index<0||index>=videos.length)return;current=index;const v=videos[index];el('position').textContent='Video '+(index+1)+' / '+videos.length;el('lessonMeta').textContent='Ôn tập '+pad(v.part)+' – Bài '+pad(v.lesson);el('currentTitle').textContent=v.short;el('currentTopic').textContent=v.topic;el('summary').textContent=v.description.split(/\n\s*\n/)[0];el('description').textContent=v.description;el('detail').open=false;el('external').href=v.url;el('prev').disabled=index===0;el('next').disabled=index===videos.length-1;if(play){embed(v)}else{const p=poster(v,false),button=document.createElement('button');button.className='play-cover';button.type='button';button.setAttribute('aria-label','Phát video: '+v.short);button.innerHTML='<span class="play-circle">'+arrowPlay+'</span><span class="player-label"><span>Phát video</span></span>';button.addEventListener('click',()=>embed(v));p.append(button);el('player').replaceChildren(p)}document.querySelectorAll('.video-card').forEach(c=>c.setAttribute('aria-current',String(Number(c.dataset.index)===current)));if(scroll){el('viewer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}}
+function makeCard(v,index){const b=document.createElement('button');b.type='button';b.className='video-card';b.dataset.index=index;b.setAttribute('aria-current',String(index===current));b.setAttribute('aria-label','Xem ôn tập '+v.part+', bài '+v.lesson+': '+v.short);const p=poster(v);const m=document.createElement('span');m.className='mini-play';m.innerHTML=arrowPlay;const a=document.createElement('span');a.className='active-mark';a.textContent='Đang chọn';p.append(m,a);const info=document.createElement('span');info.className='card-info';const sub=document.createElement('span');sub.className='sub';sub.textContent='Bài '+pad(v.lesson)+' · '+v.topic;const h=document.createElement('span');h.style.cssText='font-size:15px;font-weight:700;line-height:1.4;letter-spacing:-.01em;overflow-wrap:anywhere';h.textContent=v.short;info.append(sub,h);b.append(p,info);b.addEventListener('click',()=>selectVideo(index,{play:true,scroll:true}));return b}
+function renderTabs(){const t=el('tabs');t.replaceChildren();for(const p of [0,...parts]){const b=document.createElement('button');b.className='tab';b.type='button';b.textContent=p?'Ôn tập '+pad(p):'Tất cả';b.setAttribute('aria-pressed',String(activePart===p));b.addEventListener('click',()=>{activePart=p;renderTabs();renderList();const newTab=el('tabs').children[[0,...parts].indexOf(p)];newTab?.focus()});t.append(b)}}
+function renderList(){const q=norm(query.trim()),g=el('groups');const matches=videos.map((v,index)=>({v,index})).filter(({v})=>(!activePart||v.part===activePart)&&(!activeTopic||v.topic===activeTopic)&&(!q||norm(v.title+' '+v.topic+' '+v.description).includes(q)));el('count').textContent=matches.length+' / '+videos.length+' video';g.replaceChildren();if(!matches.length){const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<strong>Không tìm thấy video</strong>Thử một từ khóa hoặc chủ đề khác.<br>';const clear=document.createElement('button');clear.type='button';clear.className='btn';clear.textContent='Xóa bộ lọc';clear.addEventListener('click',()=>{activePart=0;activeTopic='';query='';el('search').value='';el('topic').value='';renderTabs();renderList();el('search').focus()});empty.append(clear);g.append(empty);return}for(const p of parts){const items=matches.filter(({v})=>v.part===p);if(!items.length)continue;const group=document.createElement('section');group.className='group';const heading=document.createElement('div');heading.className='group-heading';const h=document.createElement('h3');h.textContent='Bài ôn tập số '+pad(p);const count=document.createElement('span');count.className='count';count.textContent=items.length+' video';heading.append(h,count);const cards=document.createElement('div');cards.className='cards';for(const {v,index} of items)cards.append(makeCard(v,index));group.append(heading,cards);g.append(group)}}
+el('topic').add(new Option('Tất cả chủ đề',''));for(const topic of topics)el('topic').add(new Option(topic,topic));el('topic').addEventListener('change',e=>{activeTopic=e.target.value;renderList()});el('search').addEventListener('input',e=>{query=e.target.value;renderList()});el('prev').addEventListener('click',()=>selectVideo(current-1,{play:true}));el('next').addEventListener('click',()=>selectVideo(current+1,{play:true}));el('totalStat').textContent=videos.length;el('setStat').textContent=parts.length;el('topicStat').textContent=topics.length;renderTabs();renderList();selectVideo(0);
+</script>
+</body>
+</html>
